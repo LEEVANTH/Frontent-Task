@@ -5,13 +5,13 @@ const jwt = require('jsonwebtoken');
 
 const app = express();
 const PORT = 5000;
-const SECRET_KEY = "supersecretkey"; // In production, use environment variable
+const SECRET_KEY = "supersecretkey"; 
 
-// Middleware
-app.use(cors()); // Allow all origins for dev simplicity
+
+app.use(cors());
 app.use(bodyParser.json());
 
-// Mock Data
+
 let products = [
     {
         id: 1,
@@ -35,15 +35,15 @@ let products = [
     }
 ];
 
-// Routes
 
-// Login Endpoint
+
+
 app.post('/api/auth/login', (req, res) => {
     const { email, password } = req.body;
 
-    // Simple mock authentication
+
     if (email && password) {
-        // Create a token
+     
         const token = jwt.sign({ email }, SECRET_KEY, { expiresIn: '1h' });
         res.json({
             success: true,
@@ -56,7 +56,7 @@ app.post('/api/auth/login', (req, res) => {
     }
 });
 
-// Register Endpoint
+
 app.post('/api/auth/register', (req, res) => {
     const { name, email, password } = req.body;
     if (email && password) {
@@ -66,16 +66,15 @@ app.post('/api/auth/register', (req, res) => {
     }
 });
 
-// Get Products
 app.get('/api/products', (req, res) => {
     res.json(products);
 });
 
-// Add Product
+
 app.post('/api/products', (req, res) => {
     const newProduct = req.body;
 
-    // Auto-generate ID (simple max ID + 1)
+ 
     const newId = products.length > 0 ? Math.max(...products.map(p => p.id || 0)) + 1 : 1;
 
     const productToAdd = {
@@ -87,7 +86,7 @@ app.post('/api/products', (req, res) => {
     res.status(201).json(productToAdd);
 });
 
-// Delete Product
+
 app.delete('/api/products/:id', (req, res) => {
     const id = parseInt(req.params.id);
     const initialLength = products.length;
@@ -100,7 +99,7 @@ app.delete('/api/products/:id', (req, res) => {
     }
 });
 
-// Start Server
+
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });

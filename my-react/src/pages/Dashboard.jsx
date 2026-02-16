@@ -48,7 +48,7 @@ const Dashboard = () => {
 
                 <ProductForm onProductAdded={fetchProducts} />
 
-                {/* Debug Section */}
+                
                 <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-8">
                     <div className="flex">
                         <div className="ml-3">
